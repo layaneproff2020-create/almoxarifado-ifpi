@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">Entrada de estoque</h2>
+  <p><strong>Material:</strong> {{ material.nome }} ({{ material.codigo }}) — saldo atual: <strong>{{ material.saldo }}</strong></p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Registrar entrada</button>
+    <a href="{% url 'lista_materiais' %}" style="margin-left:1rem;">Voltar</a>
+  </form>
+</div>
+{% endblock %}

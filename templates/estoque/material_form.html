@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">{% if instance %}Editar{% else %}Novo{% endif %} material</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Salvar</button>
+    <a href="{% url 'lista_materiais' %}" style="margin-left:1rem;">Voltar</a>
+  </form>
+</div>
+{% endblock %}

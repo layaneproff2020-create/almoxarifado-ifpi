@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Materiais — Gerência{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">Materiais</h2>
+  <a class="btn" href="{% url 'material_novo' %}">+ Novo material</a>
+  <table style="margin-top:1rem;">
+    <thead>
+      <tr><th>Código</th><th>Nome</th><th>Categoria</th><th>Un.</th><th>Saldo</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+    {% for m in materiais %}
+      <tr>
+        <td data-label="Código">{{ m.codigo }}</td>
+        <td data-label="Nome">{{ m.nome }}</td>
+        <td data-label="Categoria">{{ m.categoria }}</td>
+        <td data-label="Un.">{{ m.unidade_medida }}</td>
+        <td data-label="Saldo">{{ m.saldo }}</td>
+        <td data-label="Ações">
+          <a href="{% url 'material_editar' m.pk %}">Editar</a> ·
+          <a href="{% url 'registrar_entrada' m.pk %}">+ Entrada</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6">Nenhum material cadastrado.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Meus pedidos{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">Meus pedidos</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Material</th><th>Qtd</th><th>Data</th><th>Status</th><th>Decisão</th></tr>
+    </thead>
+    <tbody>
+    {% for p in pedidos %}
+      <tr>
+        <td data-label="#">{{ p.pk }}</td>
+        <td data-label="Material">{{ p.material.nome }}</td>
+        <td data-label="Qtd">{{ p.quantidade }}</td>
+        <td data-label="Data">{{ p.data_solicitacao|date:"d/m/Y H:i" }}</td>
+        <td data-label="Status">
+          {% if p.status == 'PENDENTE' %}<span class="tag" style="background:#fff3cd;color:#856404;">Pendente</span>
+          {% elif p.status == 'ATENDIDA' %}<span class="tag tag-ok">Atendida</span>
+          {% else %}<span class="tag tag-out">Recusada</span>{% endif %}
+        </td>
+        <td data-label="Decisão">
+          {% if p.decidido_por %}
+            {{ p.decidido_por.username }} — {{ p.data_decisao|date:"d/m/Y H:i" }}
+            {% if p.motivo_recusa %}<br><small>Motivo: {{ p.motivo_recusa }}</small>{% endif %}
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6">Você ainda não fez pedidos.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
