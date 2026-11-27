@@ -3,10 +3,10 @@
 Este é o projeto da atividade prática de laboratório.
 
 ## Integrantes da Equipe
-- Nome do Aluno 1
-- Nome do Aluno 2
-- Nome do Aluno 3
-- Nome do Aluno 4
+- Layane Santos Brandão
+- Yohane Santos Brandão
+- Amanda Ferreira Dasmacena
+- Maria Iasmim Lima Amaral
 
 ## Como rodar o projeto (Passo a Passo)
 
