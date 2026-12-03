@@ -166,3 +166,5 @@ MIDDLEWARE = [
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # Onde os arquivos serão salvos
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+raise Exception("ACHOU O ARQUIVO CERTO!")
