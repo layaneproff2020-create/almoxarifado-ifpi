@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Recusar pedido{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#CD191E;">Recusar pedido #{{ pedido.pk }}</h2>
+  <p><strong>Material:</strong> {{ pedido.material.nome }} — <strong>Qtd:</strong> {{ pedido.quantidade }}</p>
+  <p><strong>Solicitante:</strong> {{ pedido.solicitante.username }} ({{ pedido.setor.nome }})</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-danger" type="submit">Confirmar recusa</button>
+    <a href="{% url 'pedidos_pendentes' %}" style="margin-left:1rem;">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
