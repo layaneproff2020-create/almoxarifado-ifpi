@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">Novo solicitante</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Cadastrar</button>
+    <a href="{% url 'lista_solicitantes' %}" style="margin-left:1rem;">Voltar</a>
+  </form>
+</div>
+{% endblock %}

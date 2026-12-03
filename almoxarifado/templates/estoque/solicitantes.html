@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">Solicitantes</h2>
+  <a class="btn" href="{% url 'solicitante_novo' %}">+ Novo solicitante</a>
+  <table style="margin-top:1rem;">
+    <thead><tr><th>Nome</th><th>Usuário</th><th>Setor</th></tr></thead>
+    <tbody>
+    {% for p in perfis %}
+      <tr>
+        <td data-label="Nome">{{ p.usuario.first_name }}</td>
+        <td data-label="Usuário">{{ p.usuario.username }}</td>
+        <td data-label="Setor">{{ p.setor.nome|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">Nenhum solicitante cadastrado.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

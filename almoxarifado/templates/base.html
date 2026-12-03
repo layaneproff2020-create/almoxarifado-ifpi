@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Almoxarifado IFPI{% endblock %}</title>
+  <style>
+    :root { --verde:#2F9E41; --vermelho:#CD191E; --cinza:#f4f4f4; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin:0; background:var(--cinza); color:#222; }
+    header { background:var(--verde); color:#fff; padding:1rem; }
+    header h1 { margin:0 0 .5rem 0; font-size:1.2rem; }
+    nav a { color:#fff; margin-right:1rem; text-decoration:none; font-weight:500; }
+    nav a:hover { text-decoration:underline; }
+    main { max-width:960px; margin:1rem auto; padding:0 1rem; }
+    .card { background:#fff; border-radius:8px; padding:1rem; margin-bottom:1rem;
+            box-shadow:0 1px 3px rgba(0,0,0,.1); }
+    .btn { background:var(--verde); color:#fff; border:0; padding:.5rem 1rem;
+           border-radius:6px; cursor:pointer; text-decoration:none; display:inline-block; font-size:.95rem; }
+    .btn:hover { opacity:.9; }
+    .btn-danger { background:var(--vermelho); }
+    .msg { padding:.75rem; border-radius:6px; margin-bottom:1rem; }
+    .msg.success { background:#e6f4ea; color:#1e6b2e; }
+    .msg.error, .msg.warning { background:#fde8e9; color:var(--vermelho); }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:.5rem; border-bottom:1px solid #ddd; text-align:left; }
+    th { background:#f0f0f0; }
+    .tag { font-size:.8rem; padding:.15rem .5rem; border-radius:99px; }
+    .tag-ok { background:#e6f4ea; color:#1e6b2e; }
+    .tag-out { background:#fde8e9; color:var(--vermelho); }
+    input, select, textarea { width:100%; padding:.5rem; margin:.25rem 0 .75rem;
+                              border:1px solid #ccc; border-radius:6px; font-size:1rem; }
+    label { font-weight:600; display:block; margin-top:.5rem; }
+    @media (max-width:600px) {
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { display:none; }
+      tr { border-bottom:1px solid #ddd; padding:.5rem 0; }
+      td { border:0; padding:.25rem 0; }
+      td::before { content:attr(data-label); font-weight:bold; display:inline-block;
+                   width:40%; color:var(--verde); }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Almoxarifado · IFPI Pedro II</h1>
+  {% if user.is_authenticated %}
+    <nav>
+      <a href="{% url 'catalogo' %}">Catálogo</a>
+      {% if user.perfil.papel == 'GERENTE' %}
+        <a href="{% url 'lista_materiais' %}">Materiais</a>
+        <a href="{% url 'pedidos_pendentes' %}">Pedidos pendentes</a>
+        <a href="{% url 'lista_solicitantes' %}">Solicitantes</a>
+      {% else %}
+        <a href="{% url 'criar_solicitacao' %}">Novo pedido</a>
+        <a href="{% url 'meus_pedidos' %}">Meus pedidos</a>
+      {% endif %}
+    <form action="{% url 'logout' %}" method="post" style="display:inline; margin:0;">
+  {% csrf_token %}
+  <button type="submit" style="background:none; border:none; color:#fff; cursor:pointer; font-size:1rem; font-family:inherit; padding:0; margin-left:1rem; text-decoration:underline;">
+    Sair ({{ user.username }})
+  </button>
+</form>
+    </nav>
+  {% endif %}
+</header>
+<main>
+  {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

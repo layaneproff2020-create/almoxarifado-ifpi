@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Login — Almoxarifado{% endblock %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:2rem auto;">
+  <h2 style="color:#2F9E41;">Entrar no sistema</h2>
+  <form method="post">
+    {% csrf_token %}
+    <label>Usuário</label>
+    <input type="text" name="username" required autofocus>
+    <label>Senha</label>
+    <input type="password" name="password" required>
+    {% if form.errors %}
+      <div class="msg error">Usuário ou senha inválidos.</div>
+    {% endif %}
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <p style="margin-top:1rem;font-size:.9rem;color:#555;">
+    <strong>Contas fictícias:</strong><br>
+    Gerente: <code>gerente</code> / <code>gerente123</code><br>
+    Solicitante 1: <code>joao</code> / <code>senha123</code><br>
+    Solicitante 2: <code>ana</code> / <code>senha123</code>
+  </p>
+</div>
+{% endblock %}

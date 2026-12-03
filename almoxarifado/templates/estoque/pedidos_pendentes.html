@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Pedidos pendentes{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="color:#2F9E41;">Pedidos pendentes</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Material</th><th>Qtd</th><th>Solicitante</th><th>Setor</th><th>Data</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+    {% for p in pedidos %}
+      <tr>
+        <td data-label="#">{{ p.pk }}</td>
+        <td data-label="Material">{{ p.material.nome }}</td>
+        <td data-label="Qtd">{{ p.quantidade }}</td>
+        <td data-label="Solicitante">{{ p.solicitante.username }}</td>
+        <td data-label="Setor">{{ p.setor.nome }}</td>
+        <td data-label="Data">{{ p.data_solicitacao|date:"d/m/Y H:i" }}</td>
+        <td data-label="Ações">
+          <a class="btn" href="{% url 'atender_pedido' p.pk %}">Atender</a>
+          <a class="btn btn-danger" href="{% url 'recusar_pedido' p.pk %}">Recusar</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">Nenhum pedido pendente.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
