@@ -4,11 +4,25 @@ from django.contrib import messages
 from django.db import transaction
 from django.utils import timezone
 from django.db.models import Q
+from django.contrib.auth.views import LoginView
+from django.urls import reverse_lazy
 from .models import Material, Solicitacao, Entrada, Movimentacao, Perfil
 from .decorators import gerente_required
 from .forms import (
     MaterialForm, EntradaForm, SolicitacaoForm, SolicitanteForm, RecusarForm
 )
+
+class CustomLoginView(LoginView):
+    template_name = 'estoque/login.html'
+    redirect_authenticated_user = True
+
+    def get_success_url(self):
+        user = self.request.user
+        # Se for gerente, vai para os pedidos pendentes (tela de gerente)
+        if hasattr(user, 'perfil') and user.perfil.papel == Perfil.GERENTE:
+            return reverse_lazy('pedidos_pendentes')
+        # Se for solicitante, vai para o catálogo
+        return reverse_lazy('catalogo')
 
 @login_required
 def catalogo(request):

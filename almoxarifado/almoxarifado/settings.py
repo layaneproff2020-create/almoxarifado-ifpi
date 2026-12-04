@@ -92,5 +92,5 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField' 
 
-LOGIN_REDIRECT_URL = '/'  # Redireciona para a página inicial após o login
+LOGIN_REDIRECT_URL = '/catalogo/' 
 LOGOUT_REDIRECT_URL = '/' # Redireciona para a página inicial após o logout
